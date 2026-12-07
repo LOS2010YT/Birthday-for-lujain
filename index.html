@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday لجين</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#141b3a;--ink:#eef1f8;--silver:#b9c3dc;--flame:#ffc76b}
+@media (prefers-color-scheme:light){:root:not([data-theme="light"]){--bg:#141b3a}}
+:root[data-theme="light"]{--bg:#e9edf5;--ink:#1c2445;--silver:#55618a;--flame:#e8930c}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 1.35rem/1.6 'Cormorant Garamond',Georgia,serif;text-align:center;overflow-x:hidden}
+main{max-width:34rem;margin:auto;padding:3rem 1.25rem 4rem}
+h1{font:700 clamp(5rem,28vw,9rem)/1.5 'Aref Ruqaa',serif;color:var(--silver);text-shadow:0 0 30px rgba(185,195,220,.45)}
+h2{font-size:2.1rem;font-weight:600;line-height:1.2}
+p{margin-top:1rem}
+.cake{display:flex;justify-content:center;gap:2rem;margin-top:3.5rem;height:70px;align-items:flex-end}
+.candle{width:10px;height:55px;background:var(--silver);border-radius:3px;position:relative}
+.candle::after{content:"";position:absolute;left:-3px;bottom:100%;width:16px;height:24px;background:var(--flame);
+  border-radius:50% 50% 50% 50%/65% 65% 35% 35%;box-shadow:0 0 22px var(--flame);animation:flicker .9s infinite alternate;transition:opacity .5s}
+.out .candle::after{opacity:0;animation:none}
+@keyframes flicker{to{transform:scale(.85,1.12) rotate(3deg)}}
+.plate{height:44px;border-radius:12px 12px 4px 4px;background:var(--silver);opacity:.6;max-width:15rem;margin:auto}
+button{margin-top:2rem;font:600 1.25rem 'Cormorant Garamond',Georgia,serif;padding:.7rem 1.8rem;border-radius:99px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+button:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+#wish{display:none;margin-top:2rem}
+#wish.show{display:block;animation:in 1.2s}
+@keyframes in{from{opacity:0}}
+.ar{font-family:'Aref Ruqaa',serif;font-size:1.7rem}
+.star{position:fixed;top:-20px;color:var(--silver);pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.star{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1 lang="ar" dir="rtl">لجين</h1>
+  <h2>Happy birthday, Lujain</h2>
+  <p>Your name means silver, and it suits you. Like moonlight, you make the dark parts of a day softer and brighter.</p>
+
+  <div id="party">
+    <div class="cake" aria-hidden="true"><div class="candle"></div><div class="candle"></div><div class="candle"></div></div>
+    <div class="plate" aria-hidden="true"></div>
+  </div>
+  <button id="btn" type="button">Make a wish and blow</button>
+
+  <section id="wish" aria-live="polite">
+    <h2>May your wish find you</h2>
+    <p>I wish you mornings that start with a smile, people who treat your heart gently, and the courage to chase everything you dream of.</p>
+    <p>Thank you for being you. The world is lovelier with you in it.</p>
+    <p class="ar" lang="ar" dir="rtl">كل عام وأنتِ بخير، وأيامكِ كلها نور وفرح</p>
+  </section>
+</main>
+<script>
+const btn = document.getElementById('btn');
+const party = document.getElementById('party');
+const wish = document.getElementById('wish');
+
+function shower() {
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('span');
+    s.className = 'star';
+    s.textContent = '✦';
+    s.style.left = Math.random() * 95 + 'vw';
+    s.style.fontSize = 12 + Math.random() * 20 + 'px';
+    s.style.animationDuration = 3 + Math.random() * 3 + 's';
+    s.style.animationDelay = Math.random() * 1.5 + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 8000);
+  }
+}
+
+btn.addEventListener('click', () => {
+  const blown = party.classList.toggle('out');
+  wish.classList.toggle('show', blown);
+  btn.textContent = blown ? 'Light the candles again' : 'Make a wish and blow';
+  if (blown) shower();
+});
+</script>
+</body>
+</html>
